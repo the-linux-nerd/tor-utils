@@ -1,6 +1,7 @@
 [
   {
     "nome": "Tor Project",
+    "descrizione": "L'organizzazione no-profit che sviluppa Tor e Tor Browser. Dal sito si scaricano il browser e la documentazione, e su onion.torproject.org c'è l'elenco degli indirizzi onion di tutti i suoi servizi.",
     "clearnet": "https://www.torproject.org/",
     "onion": "2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion",
     "onion_location": true,
@@ -8,6 +9,7 @@
   },
   {
     "nome": "Proton",
+    "descrizione": "L'azienda svizzera di Proton Mail, la posta cifrata da capo a capo, e di VPN, calendario e cloud. Dall'onion si entra nel proprio account senza uscire dalla rete Tor.",
     "clearnet": "https://proton.me/",
     "onion": "protonmailrmez3lotccipshtkleegetolb73fuirgj7r4o4vfu7ozyd.onion",
     "onion_location": true,
@@ -15,13 +17,15 @@
   },
   {
     "nome": "Riseup",
+    "descrizione": "Collettivo nato a Seattle nel 1999 che offre posta, mailing list, VPN e altri strumenti ad attivisti e movimenti, senza pubblicità e senza tracciamento. Pubblica un warrant canary.",
     "clearnet": "https://riseup.net/",
     "onion": "vww6ybal4bd7szmgncyruucpgfkqahzddi37ktceo3ah7ngmcopnpyyd.onion",
     "onion_location": true,
     "fonte": "https://riseup.net/"
   },
   {
-    "nome": "SecureDrop ( elenco delle redazioni )",
+    "nome": "SecureDrop",
+    "descrizione": "Il sistema open source con cui le redazioni ricevono documenti da fonti anonime, sviluppato dalla Freedom of the Press Foundation. L'onion porta all'elenco delle testate che lo usano, ognuna con il suo indirizzo.",
     "clearnet": "https://securedrop.org/",
     "onion": "sdolvtfhatvsysc6l34d65ymdwxcujausv7k5jk4cy5ttzhjoi6fzvyd.onion",
     "onion_location": true,
@@ -29,6 +33,7 @@
   },
   {
     "nome": "DuckDuckGo",
+    "descrizione": "Motore di ricerca che non profila chi lo usa e non conserva la cronologia delle ricerche. È il motore predefinito di Tor Browser.",
     "clearnet": "https://duckduckgo.com/",
     "onion": "duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion",
     "onion_location": false,
@@ -36,13 +41,15 @@
   },
   {
     "nome": "BBC News",
+    "descrizione": "Il servizio di notizie della radiotelevisione pubblica britannica. L'onion, aperto nel 2019, serve a raggiungerlo dai Paesi in cui il sito è censurato.",
     "clearnet": "https://www.bbc.com/news",
     "onion": "bbcnewsd73hkzno2ini43t4gblxvycyac5aw4gnv7t2rccijh7745uqd.onion",
     "onion_location": false,
     "fonte": "https://www.bbc.com/news/technology-50150981"
   },
   {
-    "nome": "Ahmia ( motore di ricerca degli onion )",
+    "nome": "Ahmia",
+    "descrizione": "Motore di ricerca open source dei servizi onion, che esclude i contenuti di abuso e pubblica l'elenco dei siti che filtra. Si usa anche dalla clearnet.",
     "clearnet": "https://ahmia.fi/",
     "onion": "juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion",
     "onion_location": true,

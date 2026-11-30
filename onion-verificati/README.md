@@ -52,6 +52,7 @@ In `siti.json`:
 ```json
 {
   "nome": "Nome del sito",
+  "descrizione": "Un paio di righe su cos'è il sito.",
   "clearnet": "https://esempio.org/",
   "onion": "56 caratteri ... .onion",
   "onion_location": true,
