@@ -64,4 +64,28 @@ Per un servizio solo onion: `"clearnet": null`, più `"firmato"` ( l'URL della p
 `"impronta"` ( 40 cifre esadecimali, senza spazi ), con la chiave esportata in
 `chiavi/<IMPRONTA>.gpg` ( `gpg --export IMPRONTA > chiavi/IMPRONTA.gpg` ).
 
+### La chiave: i testimoni
+
+La chiave non si prende dal sito che firma: se l'onion da cui si parte fosse un clone, chiave e firma le
+avrebbe messe il clone, e la verifica tornerebbe giusta lo stesso. Per un servizio solo onion si elencano
+dei **testimoni** indipendenti dell'impronta, e lo script ne vuole almeno `testimoni_minimi` ( 3 se manca )
+d'accordo:
+
+```json
+"testimoni": [
+  {"url": "https://keys.openpgp.org/vks/v1/by-fingerprint/IMPRONTA", "tipo": "chiave"},
+  {"url": "https://esempio.org/pagina-con-l-impronta", "tipo": "archivio"},
+  {"url": "https://altro-sito.org/pgp", "tipo": "pagina"}
+],
+"testimoni_minimi": 3
+```
+
+- `pagina` — l'impronta compare nel testo della pagina ( anche scritta a gruppi di quattro );
+- `archivio` — come `pagina`, ma nell'istantanea **più vecchia** di archive.org: un falso di oggi non può
+  retrodatarsi ( se web.archive.org da Tor non risponde, si passa dal suo onion );
+- `chiave` — l'URL dà la chiave stessa, ad esempio da un keyserver, e la sua impronta è quella attesa.
+
+La copia in `chiavi/` è l'archivio: una volta entrata, la chiave non cambia senza che la firma smetta di
+tornare.
+
 Una pull request con un onion nuovo deve dire da dove viene la fiducia: senza una fonte ufficiale non entra.

@@ -6,6 +6,8 @@ Per ogni sito di siti.json:
 - la versione clearnet annuncia lo stesso onion con l'intestazione Onion-Location?
 - se il sito pubblica una pagina firmata coi suoi indirizzi, la firma e' della
   chiave attesa e l'onion sta dentro il testo firmato?
+- se la chiave ha dei "testimoni" ( pagine, istantanee di archive.org, keyserver ),
+  almeno "testimoni_minimi" di loro danno la stessa impronta?
 
 Scrive stato.json ( l'esito, con la data dell'ultimo controllo riuscito ) e,
 con --html FILE, una tabella HTML pronta da incollare in una pagina web.
@@ -31,6 +33,7 @@ PROXY = {"http": TOR, "https": TOR}
 SITI = QUI / "siti.json"
 STATO = QUI / "stato.json"
 CHIAVI = QUI / "chiavi"
+ARCHIVIO_ONION = "archivep75mbjunhxc6x4j5mwjmomyxb573v42baldlqu56ruil2oiad.onion"
 ONION = re.compile(r"^(?:[a-z0-9-]+\.)*[a-z2-7]{56}\.onion$")
 
 
@@ -59,6 +62,44 @@ def dati_firmati(testo: bytes, impronta: str, chiave: Path) -> bytes | None:
                 and p[2] == impronta.upper() and r.returncode == 0):
             return r.stdout
     return None
+
+
+def impronte(testo: str) -> set[str]:
+    # le impronte a 40 cifre esadecimali, anche scritte a gruppi di 4 con gli spazi
+    t = re.sub(r"(?<=[0-9A-Fa-f]{4}) {1,2}(?=[0-9A-Fa-f]{4})", "", testo)
+    return {m.upper() for m in re.findall(r"(?<![0-9A-Fa-f])[0-9A-Fa-f]{40}(?![0-9A-Fa-f])", t)}
+
+
+def testimone(t: dict, impronta: str) -> tuple[bool, str]:
+    """Un testimone dell'impronta: ( d'accordo?, descrizione ). Tre tipi:
+    pagina   - l'impronta compare nel testo della pagina;
+    archivio - come pagina, ma nell'istantanea piu' vecchia di archive.org: un
+               falso di oggi non puo' retrodatarsi;
+    chiave   - l'URL da' la chiave stessa ( un keyserver ): la sua impronta e'
+               quella attesa e coincide con la copia in chiavi/."""
+    url = t["url"]
+    if t.get("tipo") == "archivio":
+        a = scarica("https://archive.org/wayback/available?timestamp=19960101&url="
+                    + requests.utils.quote(url, safe="")).json()
+        ist = a.get("archived_snapshots", {}).get("closest")
+        if not ist:
+            return False, f"archivio: nessuna istantanea di {url}"
+        data = ist["timestamp"][:8]
+        url = re.sub(r"^http:", "https:", re.sub(r"/web/(\d+)/", r"/web/\1id_/", ist["url"]))
+        try:
+            pagina = scarica(url).text
+        except requests.RequestException:
+            # web.archive.org da Tor a volte non risponde: si riprova dal suo onion
+            pagina = scarica(url.replace("web.archive.org", ARCHIVIO_ONION)).text
+        ok = impronta in impronte(pagina)
+        return ok, f"archivio {data[6:]}/{data[4:6]}/{data[:4]}: {t['url']}"
+    testo = scarica(url).text
+    if t.get("tipo") == "chiave":
+        r = subprocess.run(["gpg", "--show-keys", "--with-colons"], input=testo.encode(),
+                           capture_output=True)
+        fpr = [l.split(":")[9] for l in r.stdout.decode().splitlines() if l.startswith("fpr:")]
+        return bool(fpr) and fpr[0] == impronta, f"chiave: {url}"
+    return impronta in impronte(testo), f"pagina: {url}"
 
 
 def controlla(s: dict) -> dict:
@@ -94,6 +135,23 @@ def controlla(s: dict) -> dict:
                 esito["problemi"].append("onion assente dal testo firmato")
         except requests.RequestException as e:
             esito["problemi"].append("firmato: " + errore(e))
+    if s.get("testimoni"):
+        # la chiave non si prende dal sito che firma: se l'onion di partenza fosse
+        # un clone, chiave e firma le avrebbe messe il clone. Servono fonti
+        # indipendenti che diano la stessa impronta.
+        d, contro = 0, []
+        for t in s["testimoni"]:
+            try:
+                ok, chi = testimone(t, s["impronta"].upper())
+            except (requests.RequestException, ValueError) as e:
+                ok, chi = False, f"{t['url']}: {errore(e)}"
+            d += ok
+            if not ok:
+                contro.append(chi)
+        esito["testimoni"] = f"{d}/{len(s['testimoni'])}"
+        if d < s.get("testimoni_minimi", 3):
+            esito["problemi"].append(f"impronta confermata da {d} testimoni su "
+                                     f"{len(s['testimoni'])}: " + ", ".join(contro))
     return esito
 
 
