@@ -1,0 +1,51 @@
+[
+  {
+    "nome": "Tor Project",
+    "clearnet": "https://www.torproject.org/",
+    "onion": "2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion",
+    "onion_location": true,
+    "fonte": "https://onion.torproject.org/"
+  },
+  {
+    "nome": "Proton",
+    "clearnet": "https://proton.me/",
+    "onion": "protonmailrmez3lotccipshtkleegetolb73fuirgj7r4o4vfu7ozyd.onion",
+    "onion_location": true,
+    "fonte": "https://proton.me/"
+  },
+  {
+    "nome": "Riseup",
+    "clearnet": "https://riseup.net/",
+    "onion": "vww6ybal4bd7szmgncyruucpgfkqahzddi37ktceo3ah7ngmcopnpyyd.onion",
+    "onion_location": true,
+    "fonte": "https://riseup.net/"
+  },
+  {
+    "nome": "SecureDrop ( elenco delle redazioni )",
+    "clearnet": "https://securedrop.org/",
+    "onion": "sdolvtfhatvsysc6l34d65ymdwxcujausv7k5jk4cy5ttzhjoi6fzvyd.onion",
+    "onion_location": true,
+    "fonte": "https://securedrop.org/"
+  },
+  {
+    "nome": "DuckDuckGo",
+    "clearnet": "https://duckduckgo.com/",
+    "onion": "duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion",
+    "onion_location": false,
+    "fonte": "https://duckduckgo.com/duckduckgo-help-pages/privacy/no-tracking/"
+  },
+  {
+    "nome": "BBC News",
+    "clearnet": "https://www.bbc.com/news",
+    "onion": "bbcnewsd73hkzno2ini43t4gblxvycyac5aw4gnv7t2rccijh7745uqd.onion",
+    "onion_location": false,
+    "fonte": "https://www.bbc.com/news/technology-50150981"
+  },
+  {
+    "nome": "Ahmia ( motore di ricerca degli onion )",
+    "clearnet": "https://ahmia.fi/",
+    "onion": "juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion",
+    "onion_location": true,
+    "fonte": "https://ahmia.fi/"
+  }
+]
