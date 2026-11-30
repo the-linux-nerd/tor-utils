@@ -54,5 +54,69 @@
     "onion": "juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion",
     "onion_location": true,
     "fonte": "https://ahmia.fi/"
+  },
+  {
+    "nome": "Debian",
+    "descrizione": "La distribuzione GNU/Linux comunitaria da cui derivano Ubuntu, Mint e tante altre. Su onion.debian.org pubblica gli onion di tutti i suoi servizi, compreso quello degli aggiornamenti di sicurezza, per usare apt passando da Tor.",
+    "clearnet": "https://www.debian.org/",
+    "onion": "5ekxbftvqg26oir5wle3p27ax3wksbxcecnm6oemju7bjra2pn26s3qd.onion",
+    "onion_location": false,
+    "fonte": "https://onion.debian.org/"
+  },
+  {
+    "nome": "Qubes OS",
+    "descrizione": "Il sistema operativo che fa della compartimentazione il suo modello di sicurezza: ogni attività gira in una macchina virtuale separata, così un programma compromesso non vede il resto.",
+    "clearnet": "https://www.qubes-os.org/",
+    "onion": "qubesosfasa4zl44o4tws22di6kepyzfeqv3tg4e3ztknltfxqrymdad.onion",
+    "onion_location": false,
+    "fonte": "https://www.qubes-os.org/"
+  },
+  {
+    "nome": "Whonix",
+    "descrizione": "Il sistema operativo per l'anonimato fatto di due macchine virtuali: una fa da gateway e manda tutto il traffico in Tor, l'altra è la postazione di lavoro e non conosce il vero indirizzo IP.",
+    "clearnet": "https://www.whonix.org/",
+    "onion": "www.dds6qkxpwdeubwucdiaord2xgbbeyds25rbsgr73tbfpqpt4a6vjwsyd.onion",
+    "onion_location": true,
+    "fonte": "https://www.whonix.org/"
+  },
+  {
+    "nome": "Privacy Guides",
+    "descrizione": "Progetto comunitario e senza scopo di lucro che recensisce e confronta strumenti per la privacy e la sicurezza ( browser, posta, VPN, sistemi operativi ) e spiega come costruirsi un modello delle minacce.",
+    "clearnet": "https://www.privacyguides.org/",
+    "onion": "xoe4vn5uwdztif6goazfbmogh6wh5jc4up35bqdflu6bkdc5cas5vjqd.onion",
+    "onion_location": false,
+    "fonte": "https://www.privacyguides.org/en/"
+  },
+  {
+    "nome": "Internet Archive",
+    "descrizione": "La biblioteca digitale no-profit che conserva libri, software, audio e video, e con la Wayback Machine le copie storiche di centinaia di miliardi di pagine web.",
+    "clearnet": "https://archive.org/",
+    "onion": "archivep75mbjunhxc6x4j5mwjmomyxb573v42baldlqu56ruil2oiad.onion",
+    "onion_location": true,
+    "fonte": "https://archive.org/"
+  },
+  {
+    "nome": "Mullvad",
+    "descrizione": "La VPN svedese che non chiede né email né dati personali: l'account è un numero, e si può pagare anche in contanti spediti per posta o in criptovaluta.",
+    "clearnet": "https://mullvad.net/",
+    "onion": "o54hon2e2vj6c7m3aqqu6uyece65by3vgoxxhlqlsvkmacw6a7m7kiad.onion",
+    "onion_location": true,
+    "fonte": "https://mullvad.net/"
+  },
+  {
+    "nome": "Systemli",
+    "descrizione": "Collettivo tecnico di Berlino, simile a Riseup: offre posta, chat, pad, cloud e VPN ad attivisti e gruppi politici, su server propri e senza pubblicità.",
+    "clearnet": "https://www.systemli.org/",
+    "onion": "7sk2kov2xwx6cbc32phynrifegg6pklmzs7luwcggtzrnlsolxxuyfyd.onion",
+    "onion_location": true,
+    "fonte": "https://www.systemli.org/"
+  },
+  {
+    "nome": "The Guardian ( SecureDrop )",
+    "descrizione": "Un esempio di SecureDrop di una testata: è l'onion con cui le fonti mandano documenti in forma anonima alla redazione del Guardian. Gli indirizzi delle altre testate stanno nell'elenco di SecureDrop.",
+    "clearnet": "https://www.theguardian.com/securedrop",
+    "onion": "xp44cagis447k3lpb4wwhcqukix6cgqokbuys24vmxmbzmaq2gjvc2yd.onion",
+    "onion_location": false,
+    "fonte": "https://securedrop.org/directory/guardian/"
   }
 ]
