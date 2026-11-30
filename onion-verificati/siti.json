@@ -118,5 +118,13 @@
     "onion": "xp44cagis447k3lpb4wwhcqukix6cgqokbuys24vmxmbzmaq2gjvc2yd.onion",
     "onion_location": false,
     "fonte": "https://securedrop.org/directory/guardian/"
+  },
+  {
+    "nome": "Whonix Forum",
+    "descrizione": "Il forum ufficiale di Whonix, uno dei posti più tecnici dove si discute di anonimato, Tor, hardening di Linux e sicurezza dei sistemi.",
+    "clearnet": "https://forums.whonix.org/",
+    "onion": "forums.dds6qkxpwdeubwucdiaord2xgbbeyds25rbsgr73tbfpqpt4a6vjwsyd.onion",
+    "onion_location": true,
+    "fonte": "https://forums.whonix.org/"
   }
 ]
