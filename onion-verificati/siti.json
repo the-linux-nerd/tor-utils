@@ -126,5 +126,15 @@
     "onion": "forums.dds6qkxpwdeubwucdiaord2xgbbeyds25rbsgr73tbfpqpt4a6vjwsyd.onion",
     "onion_location": true,
     "fonte": "https://forums.whonix.org/"
+  },
+  {
+    "nome": "dark.fail",
+    "descrizione": "Elenco curato degli indirizzi onion dei siti più noti, con le chiavi PGP dei gestori e lo stato online di ognuno. Ha introdotto lo standard OMG: ogni sito pubblica un mirrors.txt firmato, così chiunque può controllare che un indirizzo sia quello vero.",
+    "clearnet": "https://dark.fail/",
+    "onion": "darkfailenbsdla5mal2mxn2uz66od5vtzd5qozslagrfzachha3f3id.onion",
+    "onion_location": true,
+    "fonte": "https://dark.fail/mirrors.txt",
+    "firmato": "https://dark.fail/mirrors.txt",
+    "impronta": "7D6D036C2ED1E8ECA3133B5D65C82325B01972C5"
   }
 ]
