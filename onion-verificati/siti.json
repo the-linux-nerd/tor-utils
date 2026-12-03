@@ -126,5 +126,42 @@
     "onion": "forums.dds6qkxpwdeubwucdiaord2xgbbeyds25rbsgr73tbfpqpt4a6vjwsyd.onion",
     "onion_location": true,
     "fonte": "https://forums.whonix.org/"
+  },
+  {
+    "nome": "Dread",
+    "descrizione": "Il forum di discussione più frequentato della darknet, in stile Reddit. Qui per studio: è dove si leggono le segnalazioni di truffe, cloni e phishing degli onion. Il 7 ottobre 2026 ha cambiato indirizzo, con un avviso firmato dal gestore sul vecchio onion.",
+    "onion": "dreadohblesmagfagqup24vw7catlvmqhhce5itz7wxr4vffgemjzaad.onion",
+    "fonte": "https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad.onion/",
+    "firmato": "https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad.onion/",
+    "impronta": "6133ACE1F4B87C51DBF3FEA5E8610510F9A6E922",
+    "testimoni": [
+      {
+        "tipo": "chiave",
+        "url": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x6133ACE1F4B87C51DBF3FEA5E8610510F9A6E922"
+      },
+      {
+        "tipo": "chiave",
+        "url": "https://keys.openpgp.org/vks/v1/by-fingerprint/6133ACE1F4B87C51DBF3FEA5E8610510F9A6E922"
+      },
+      {
+        "tipo": "pagina",
+        "url": "https://dark.fail/dread"
+      },
+      {
+        "tipo": "archivio",
+        "url": "https://dark.fail/dread"
+      }
+    ],
+    "testimoni_minimi": 3
+  },
+  {
+    "nome": "dark.fail",
+    "descrizione": "Elenco curato degli indirizzi onion dei siti più noti, con le chiavi PGP dei gestori e lo stato online di ognuno. Ha introdotto lo standard OMG: ogni sito pubblica un mirrors.txt firmato, così chiunque può controllare che un indirizzo sia quello vero.",
+    "clearnet": "https://dark.fail/",
+    "onion": "darkfailenbsdla5mal2mxn2uz66od5vtzd5qozslagrfzachha3f3id.onion",
+    "onion_location": true,
+    "fonte": "https://dark.fail/mirrors.txt",
+    "firmato": "https://dark.fail/mirrors.txt",
+    "impronta": "7D6D036C2ED1E8ECA3133B5D65C82325B01972C5"
   }
 ]

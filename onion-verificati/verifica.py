@@ -24,8 +24,10 @@ import subprocess
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 import requests
+import urllib3
 
 QUI = Path(__file__).resolve().parent
 TOR = "socks5h://127.0.0.1:9050"  # socks5h: anche i nomi li risolve Tor
@@ -34,6 +36,7 @@ SITI = QUI / "siti.json"
 STATO = QUI / "stato.json"
 CHIAVI = QUI / "chiavi"
 ARCHIVIO_ONION = "archivep75mbjunhxc6x4j5mwjmomyxb573v42baldlqu56ruil2oiad.onion"
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 ONION = re.compile(r"^(?:[a-z0-9-]+\.)*[a-z2-7]{56}\.onion$")
 
 
@@ -45,7 +48,10 @@ def errore(e: Exception) -> str:
 
 def scarica(url: str) -> requests.Response:
     # Anche la clearnet passa da Tor: niente richieste col proprio IP.
-    return requests.get(url, proxies=PROXY, timeout=60,
+    # Su un onion il certificato TLS non si controlla: l'indirizzo e' gia' la
+    # chiave del servizio, e i certificati degli onion sono quasi sempre autofirmati.
+    onion = (urlparse(url).hostname or "").endswith(".onion")
+    return requests.get(url, proxies=PROXY, timeout=60, verify=not onion,
                         headers={"User-Agent": "Mozilla/5.0"})
 
 
@@ -67,7 +73,21 @@ def dati_firmati(testo: bytes, impronta: str, chiave: Path) -> bytes | None:
 def impronte(testo: str) -> set[str]:
     # le impronte a 40 cifre esadecimali, anche scritte a gruppi di 4 con gli spazi
     t = re.sub(r"(?<=[0-9A-Fa-f]{4}) {1,2}(?=[0-9A-Fa-f]{4})", "", testo)
-    return {m.upper() for m in re.findall(r"(?<![0-9A-Fa-f])[0-9A-Fa-f]{40}(?![0-9A-Fa-f])", t)}
+    trovate = {m.upper() for m in re.findall(r"(?<![0-9A-Fa-f])[0-9A-Fa-f]{40}(?![0-9A-Fa-f])", t)}
+    # e quelle dei blocchi di chiave pubblica che la pagina mostra per intero
+    # ( dark.fail, per esempio, non scrive l'impronta ma il blocco )
+    piano = html.unescape(re.sub(r"<br\s*/?>", "\n", testo))
+    piano = re.sub(r"<[^>]+>", "", piano)
+    for blocco in re.findall(r"-----BEGIN PGP PUBLIC KEY BLOCK-----.*?"
+                             r"-----END PGP PUBLIC KEY BLOCK-----", piano, re.S):
+        r = subprocess.run(["gpg", "--show-keys", "--with-colons"],
+                           input=blocco.encode(), capture_output=True)
+        righe = r.stdout.decode().splitlines()
+        # solo l'impronta della chiave primaria, non delle sottochiavi
+        for i, l in enumerate(righe):
+            if l.startswith("pub:") and i + 1 < len(righe) and righe[i + 1].startswith("fpr:"):
+                trovate.add(righe[i + 1].split(":")[9])
+    return trovate
 
 
 def testimone(t: dict, impronta: str) -> tuple[bool, str]:
